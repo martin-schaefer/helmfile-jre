@@ -1,6 +1,6 @@
 FROM ghcr.io/helmfile/helmfile-debian-stable-slim:v1.10.0
 LABEL org.opencontainers.image.source="https://github.com/martin-schaefer/helmfile-jre"
-LABEL org.opencontainers.image.description="A base container with git, helmfile, helm, Java 21 Runtime Environment (Temurin) and Claude Code"
+LABEL org.opencontainers.image.description="A base container with git, helmfile, helm, node 26 LTS and Java 21 LTS Runtime Environment (Temurin)"
 LABEL org.opencontainers.image.licenses="Apache License v2.0"
 
 # Set environment variables for non-interactive installation
@@ -33,4 +33,4 @@ RUN chmod -R a+rw /helm
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Print installed versions
-CMD java -version; git --version; helm version; helm plugin list; helmfile --version; node -v; npm -v; claude --version
+CMD java -version; git --version; helm version; helm plugin list; helmfile --version; node -v; npm -v
